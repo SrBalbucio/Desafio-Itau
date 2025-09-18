@@ -1,0 +1,37 @@
+package com.desafioitau.controller;
+
+import com.desafioitau.dto.StatisticDto;
+import com.desafioitau.dto.TransactionDto;
+import com.desafioitau.service.TransactionService;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@Controller
+public class TransactionController {
+
+    @Autowired
+    private TransactionService transactionService;
+
+    @PostMapping(path = "/transacao", consumes = "application/json")
+    public ResponseEntity<Void> transacao(@RequestBody @Valid TransactionDto transactionDto) {
+        transactionService.save(transactionDto);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/transacao")
+    public ResponseEntity<Void> delete() {
+        transactionService.clear();
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping(path = "/estatistica", consumes = "application/json", produces = "application/json")
+    public ResponseEntity<StatisticDto> estatistica() {
+        return ResponseEntity.ok(transactionService.getStatistic());
+    }
+}
