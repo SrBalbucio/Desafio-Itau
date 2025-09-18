@@ -31,6 +31,16 @@ class DesafioItauJuniorApplicationTests {
         assertEquals(200, response.statusCode());
         response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 10).toString()).execute();
         assertEquals(200, response.statusCode());
+        response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 100).toString()).execute();
+        assertEquals(200, response.statusCode());
+        response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 20).toString()).execute();
+        assertEquals(200, response.statusCode());
+        response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 430).toString()).execute();
+        assertEquals(200, response.statusCode());
+        response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 10.45).toString()).execute();
+        assertEquals(200, response.statusCode());
+        response = connection.requestBody(new JSONObject().put("dataHora", OffsetDateTime.now()).put("valor", 4).toString()).execute();
+        assertEquals(200, response.statusCode());
     }
 
     @Test
@@ -50,8 +60,8 @@ class DesafioItauJuniorApplicationTests {
         JSONObject statatics = new JSONObject(response.body());
         System.out.println(statatics.toString());
         assertEquals(200, response.statusCode());
-        assertEquals(2, statatics.getInt("count"));
-        assertEquals(20.90, statatics.getDouble("sum"));
+        assertEquals(7, statatics.getInt("count"));
+        assertEquals(585.35, statatics.getDouble("sum"));
     }
 
     @Test
