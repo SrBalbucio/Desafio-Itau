@@ -5,6 +5,8 @@ import com.desafioitau.dto.TransactionDto;
 import com.desafioitau.service.TransactionService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,8 +32,8 @@ public class TransactionController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping(path = "/estatistica", consumes = "application/json", produces = "application/json")
+    @GetMapping(path = "/estatistica", consumes = "application/json", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<StatisticDto> estatistica() {
-        return ResponseEntity.ok(transactionService.getStatistic());
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(transactionService.getStatistic());
     }
 }

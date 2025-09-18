@@ -26,8 +26,8 @@ public class TransactionService {
 
         return new StatisticDto(
                 lastTransactions.size(),
-                sum.setScale(3, RoundingMode.HALF_UP),
-                sum.divide(new BigDecimal(lastTransactions.size()), RoundingMode.HALF_UP),
+                sum,
+                (sum.intValue() > 0 ? sum.divide(new BigDecimal(lastTransactions.size()), RoundingMode.HALF_UP) : new BigDecimal(0)),
                 values.stream().min(Comparator.naturalOrder()).orElse(new BigDecimal(0)),
                 values.stream().max(Comparator.naturalOrder()).orElse(new BigDecimal(0))
         );
